@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZIYO AKADEMIYASI — Zamonaviy Ta'lim Maktabi</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0f172a',
+            royal: '#2563eb',
+            royalDark: '#1d4ed8',
+            amberGold: '#f59e0b',
+            amberLight: '#fef3c7',
+            slateBg: '#f8fafc',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Animations & Academic Glassmorphism */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.3); }
+      50% { box-shadow: 0 0 18px 2px rgba(245, 158, 11, 0.5); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .animate-fade-up {
+      animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-modal-pop {
+      animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-pulse-gold {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Card Hover Effects */
+    .catalog-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .catalog-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 40px -14px rgba(15, 23, 42, 0.14);
+      border-color: rgba(37, 99, 235, 0.4);
+    }
+    .catalog-card .card-img {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .catalog-card:hover .card-img {
+      transform: scale(1.06);
+    }
+
+    /* Button Press & Hover */
+    .btn-interactive {
+      transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-interactive:hover {
+      box-shadow: 0 10px 20px -6px rgba(37, 99, 235, 0.35);
+    }
+    .btn-interactive:active {
+      transform: scale(0.97);
+    }
+
+    /* Hero Academic Mesh Background */
+    .hero-mesh {
+      background-color: #0f172a;
+      background-image:
+        radial-gradient(at 12% 20%, rgba(37, 99, 235, 0.28) 0px, transparent 52%),
+        radial-gradient(at 88% 25%, rgba(245, 158, 11, 0.18) 0px, transparent 48%),
+        radial-gradient(at 50% 90%, rgba(30, 58, 138, 0.35) 0px, transparent 55%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f8fafc;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body class="bg-slateBg text-navy font-sans antialiased selection:bg-royal selection:text-white">
+
+  <!-- Top Academic Announcement Bar -->
+  <div class="bg-navy text-slate-100 text-xs sm:text-sm py-2.5 px-4 text-center border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span class="inline-flex items-center gap-1.5 font-medium">
+        <span class="w-2 h-2 rounded-full bg-amberGold animate-pulse"></span>
+        2026–2027 o'quv yili uchun qabul va to'garaklarga yozilish davom etmoqda!
+      </span>
+      <span class="hidden sm:inline text-amberGold">•</span>
+      <span class="text-blue-200 font-medium">ZIYO AKADEMIYASI — Zamonaviy Ta'lim Maktabi</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- School Logo -->
+      <a href="#bosh-sahifa" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-navy via-royal to-blue-500 flex items-center justify-center text-white shadow-md border border-amberGold/40 group-hover:rotate-6 transition-transform duration-300">
+          <svg class="w-6 h-6 text-amberGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-base sm:text-xl font-extrabold tracking-tight text-navy block leading-none">
+            ZIYO AKADEMIYASI
+          </span>
+          <span class="text-[11px] uppercase tracking-widest text-royal font-bold">Zamonaviy Ta'lim Maktabi</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#bosh-sahifa" class="hover:text-royal transition-colors py-1">Bosh sahifa</a>
+        <a href="#yonalishlar" class="hover:text-royal transition-colors py-1">Yo'nalishlar</a>
+        <a href="#katalog" class="hover:text-royal transition-colors py-1">Maktab do'koni & To'garaklar</a>
+        <a href="#biz-haqimizda" class="hover:text-royal transition-colors py-1">Biz haqimizda</a>
+        <a href="#ariza-bolimi" class="hover:text-royal transition-colors py-1">Ariza / Buyurtma</a>
+      </nav>
+
+      <!-- Action Buttons: Cart, Quick Order & Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="openCartBtn"
+          type="button"
+          class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-blue-50 text-navy font-semibold text-sm border border-slate-200 transition btn-interactive cursor-pointer"
+          aria-label="Tanlanganlar savatini ochish"
+        >
+          <svg class="w-5 h-5 text-royal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Tanlanganlar</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full text-xs font-bold bg-royal text-white">
+            0
+          </span>
+        </button>
+
+        <button
+          id="openDirectOrderBtn"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-royal hover:bg-royalDark text-white font-semibold text-sm shadow-sm transition btn-interactive cursor-pointer"
+        >
+          <span>Ariza topshirish</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy flex items-center justify-center transition cursor-pointer"
+          aria-label="Menyuni ochish"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2">
+      <a href="#bosh-sahifa" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-navy hover:bg-blue-50 hover:text-royal">Bosh sahifa</a>
+      <a href="#yonalishlar" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-navy hover:bg-blue-50 hover:text-royal">Yo'nalishlar</a>
+      <a href="#katalog" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-navy hover:bg-blue-50 hover:text-royal">Maktab do'koni & To'garaklar</a>
+      <a href="#biz-haqimizda" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-navy hover:bg-blue-50 hover:text-royal">Biz haqimizda</a>
+      <a href="#ariza-bolimi" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-navy hover:bg-blue-50 hover:text-royal">Ariza / Buyurtma</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="bosh-sahifa" class="hero-mesh text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-6 animate-fade-up">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-amberGold/40 text-amberGold text-xs sm:text-sm font-semibold animate-pulse-gold">
+            <span class="w-2 h-2 rounded-full bg-amberGold"></span>
+            Xalqaro standartlarga mos zamonaviy maktab
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.12] tracking-tight">
+            Kelajakni bugun <span class="text-amberGold">biz bilan</span> quring
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+            ZIYO AKADEMIYASI — chuqurlashtirilgan fanlar, zamonaviy IT va robototexnika to'garaklari, sifatli maktab formasi hamda o'quv qo'llanmalarini bir joyda jamlagan ta'lim maskani.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a
+              href="#katalog"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-royal hover:bg-royalDark text-white font-semibold text-sm sm:text-base shadow-lg transition btn-interactive"
+            >
+              <span>Kurslar va do'kon</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              onclick="openOrderModalWithProduct(null)"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-semibold text-sm sm:text-base border border-white/20 transition btn-interactive cursor-pointer"
+            >
+              <svg class="w-5 h-5 text-amberGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              </svg>
+              <span>Ariza / Buyurtma berish</span>
+            </button>
+          </div>
+
+          <!-- Key Stats -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-xl">
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white">1200+</p>
+              <p class="text-xs sm:text-sm text-slate-300">O'quvchi</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-amberGold">98%</p>
+              <p class="text-xs sm:text-sm text-slate-300">OTMga kirish</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white">45+</p>
+              <p class="text-xs sm:text-sm text-slate-300">Tajribali ustoz</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Glassmorphism Showcase Card -->
+        <div class="lg:col-span-5 animate-float-slow">
+          <div class="rounded-3xl bg-white/10 backdrop-blur-xl p-5 sm:p-6 border border-white/20 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-amberGold text-navy text-xs font-bold uppercase tracking-wide">
+                Eng ommabop yo'nalish
+              </span>
+              <span class="text-xs font-semibold text-blue-200">1–11 sinflar</span>
+            </div>
+
+            <div class="rounded-2xl bg-white text-navy p-4 shadow-lg">
+              <div class="relative h-56 sm:h-64 w-full rounded-xl overflow-hidden bg-slate-100 group">
+                <img
+                  src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80"
+                  alt="Matematika va IT chuqurlashtirilgan kursi"
+                  onerror="handleImageFallback(this, 'Matematika va IT')"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <h3 class="text-xl font-bold text-navy mt-4">Matematika va IT Chuqurlashtirilgan</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Olimpiada darajasidagi matematika va zamonaviy dasturlash asoslari.
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-lg font-extrabold text-royal">650 000 so'm / oy</span>
+                <button
+                  type="button"
+                  onclick="selectProductForOrder('edu-1')"
+                  class="px-4 py-2 rounded-xl bg-navy hover:bg-royal text-white text-xs font-semibold transition btn-interactive cursor-pointer"
+                >
+                  Tezkor buyurtma
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academic Directions Overview -->
+  <section id="yonalishlar" class="py-12 sm:py-16 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="reveal-item p-6 rounded-3xl bg-slateBg border border-slate-200/80 hover:border-royal/40 hover:shadow-md transition">
+          <div class="w-11 h-11 rounded-2xl bg-blue-100 text-royal flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy">Aniq fanlar & IT</h3>
+          <p class="text-sm text-slate-600 mt-1">Matematika, fizika va dasturlash bo'yicha chuqurlashtirilgan darslar.</p>
+        </div>
+
+        <div class="reveal-item p-6 rounded-3xl bg-slateBg border border-slate-200/80 hover:border-royal/40 hover:shadow-md transition">
+          <div class="w-11 h-11 rounded-2xl bg-amberLight text-amber-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy">Xorijiy tillar</h3>
+          <p class="text-sm text-slate-600 mt-1">Ingliz tili (IELTS), rus tili va nemis tili amaliy mashg'ulotlari.</p>
+        </div>
+
+        <div class="reveal-item p-6 rounded-3xl bg-slateBg border border-slate-200/80 hover:border-royal/40 hover:shadow-md transition">
+          <div class="w-11 h-11 rounded-2xl bg-blue-100 text-royal flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy">Ijodiy to'garaklar</h3>
+          <p class="text-sm text-slate-600 mt-1">Robototexnika, shaxmat, tasviriy san'at va sport seksiyalari.</p>
+        </div>
+
+        <div class="reveal-item p-6 rounded-3xl bg-slateBg border border-slate-200/80 hover:border-royal/40 hover:shadow-md transition">
+          <div class="w-11 h-11 rounded-2xl bg-amberLight text-amber-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy">Forma & Darsliklar</h3>
+          <p class="text-sm text-slate-600 mt-1">Sifatli maktab formasi va maxsus tayyorlangan o'quv qo'llanmalari.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Filter & Catalog Section -->
+  <section id="katalog" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs uppercase tracking-widest font-bold text-royal">Katalog</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-1">
+          Ta'lim yo'nalishlari, To'garaklar va Maktab Jihozlari
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1.5">
+          Kerakli kurs, to'garak, forma yoki darslikni tanlang va ariza/buyurtma rasmiylashtiring.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div id="categoryTabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Katalog toifalari">
+        <button data-category="all" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-royal text-white shadow-xs transition cursor-pointer">
+          Hammasi
+        </button>
+        <button data-category="fan" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white hover:bg-blue-50 text-navy border border-slate-200 transition cursor-pointer">
+          Fan kurslari
+        </button>
+        <button data-category="togarak" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white hover:bg-blue-50 text-navy border border-slate-200 transition cursor-pointer">
+          To'garaklar
+        </button>
+        <button data-category="forma" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white hover:bg-blue-50 text-navy border border-slate-200 transition cursor-pointer">
+          Maktab formasi
+        </button>
+        <button data-category="darslik" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white hover:bg-blue-50 text-navy border border-slate-200 transition cursor-pointer">
+          Darsliklar
+        </button>
+      </div>
+    </div>
+
+    <!-- Catalog Grid -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Rendered dynamically via JavaScript -->
+    </div>
+  </section>
+
+  <!-- About Us / Why Choose Us -->
+  <section id="biz-haqimizda" class="py-14 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-widest font-bold text-royal">Biz haqimizda</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-1">Nega aynan ZIYO AKADEMIYASI?</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal-item p-6 sm:p-7 rounded-3xl bg-slateBg border border-slate-200/80 hover:border-amberGold/60 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-royal flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-2">Kafolatlangan sifatli ta'lim</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Har bir o'quvchi bilan individual yondashuv, zamonaviy laboratoriyalar va tajribali pedagoglar jamoasi.
+          </p>
+        </div>
+
+        <div class="reveal-item p-6 sm:p-7 rounded-3xl bg-slateBg border border-slate-200/80 hover:border-amberGold/60 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-amberLight text-amber-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-2">Barcha hududlardan qabul</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            O'zbekistonning barcha viloyat va shaharlaridan o'quvchilar hamda maktab jihozlari uchun buyurtmalar qabul qilinadi.
+          </p>
+        </div>
+
+        <div class="reveal-item p-6 sm:p-7 rounded-3xl bg-slateBg border border-slate-200/80 hover:border-amberGold/60 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-royal flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-2">Tezkor onlayn ariza</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Ism, familiya, +998 raqam va manzilingizni kiriting — ma'lumotlar darhol qabul komissiyasiga yuboriladi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inline Order & Registration Section -->
+  <section id="ariza-bolimi" class="py-14 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-white border border-slate-200 shadow-xl p-6 sm:p-10">
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <span class="text-xs uppercase tracking-widest font-bold text-royal">Ariza va Buyurtma</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-1">Ariza va Buyurtma rasmiylashtirish</h2>
+        <p class="text-sm text-slate-600 mt-2">
+          Tanlangan kurs, to'garak yoki maktab jihozlari quyida ko'rinadi. Ma'lumotlaringizni to'ldirib yuboring.
+        </p>
+      </div>
+
+      <div id="inlineOrderMount"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy text-slate-300 py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
+      <div>
+        <p class="text-xl font-extrabold text-white">ZIYO AKADEMIYASI</p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Zamonaviy Ta'lim Maktabi • Kelajakni bugun biz bilan quring</p>
+      </div>
+      <div class="text-xs sm:text-sm space-y-1">
+        <p><strong class="text-white">Ish vaqti:</strong> Dushanba – Shanba, 08:00 – 18:00</p>
+        <p><strong class="text-white">Manzil:</strong> Toshkent shahri, Amir Temur ko'chasi</p>
+      </div>
+      <div class="flex flex-col items-center md:items-end gap-2">
+        <div class="flex items-center gap-3">
+          <a href="#ariza-bolimi" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-royal text-white text-xs font-semibold transition">Telegram</a>
+          <a href="#katalog" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-royal text-white text-xs font-semibold transition">Katalog</a>
+        </div>
+        <p class="text-xs text-slate-400">© <span id="currentYear"></span> ZIYO AKADEMIYASI. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ORDER MODAL -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/65 backdrop-blur-xs overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-white border border-slate-200 shadow-2xl p-6 sm:p-8 my-auto animate-modal-pop max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-royal">Ariza va Buyurtma</span>
+          <h3 id="orderModalTitle" class="text-2xl font-extrabold text-navy">Ma'lumotlarni to'ldiring</h3>
+        </div>
+        <button
+          id="closeOrderModalBtn"
+          type="button"
+          class="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy flex items-center justify-center transition cursor-pointer"
+          aria-label="Oynani yopish"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modalOrderMount"></div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER / MODAL -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden items-center justify-end bg-navy/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <div class="w-full max-w-md h-full bg-white shadow-2xl flex flex-col justify-between p-6 border-l border-slate-200 animate-modal-pop">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-royal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <h3 id="cartModalTitle" class="text-xl font-extrabold text-navy">Tanlanganlar savati</h3>
+        </div>
+        <button
+          id="closeCartModalBtn"
+          type="button"
+          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy flex items-center justify-center transition cursor-pointer"
+          aria-label="Savatni yopish"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto py-4 space-y-3">
+        <!-- Cart items rendered dynamically -->
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 space-y-4">
+        <div class="flex items-center justify-between text-base font-bold text-navy">
+          <span>Jami summa:</span>
+          <span id="cartTotalPrice" class="text-lg text-royal">0 so'm</span>
+        </div>
+        <button
+          id="checkoutCartBtn"
+          type="button"
+          class="w-full py-3.5 px-5 rounded-2xl bg-royal hover:bg-royalDark text-white font-semibold text-sm sm:text-base shadow-md transition btn-interactive cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+        >
+          Ariza / Buyurtma rasmiylashtirish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-navy text-white px-4 py-3.5 shadow-xl border border-amberGold/40 text-sm font-medium flex items-center gap-3">
+    <span id="toastIcon" class="shrink-0"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. TELEGRAM BOT API CONFIGURATION & UZBEKISTAN LOCATIONS
+    // =========================================================================
+    const TELEGRAM_BOT_TOKEN = "9023342465:AAHFa73cLhVrHL7xaD4kfRBzxlBVUdbvv6M";
+    const TELEGRAM_CHAT_ID = "-1005973920861";
+
+    const UZBEKISTAN_LOCATIONS = [
+      "Toshkent shahri",
+      "Toshkent viloyati",
+      "Samarqand",
+      "Buxoro",
+      "Andijon",
+      "Farg'ona",
+      "Namangan",
+      "Xorazm / Urganch",
+      "Qashqadaryo / Qarshi",
+      "Surxondaryo / Termiz",
+      "Jizzax",
+      "Sirdaryo / Guliston",
+      "Navoiy",
+      "Qoraqalpog'iston / Nukus"
+    ];
+
+    // =========================================================================
+    // 2. SCHOOL CATALOG DATA (8 ITEMS ACROSS 4 CATEGORIES)
+    // =========================================================================
+    const PRODUCTS = [
+      {
+        id: "edu-1",
+        name: "Matematika va IT Chuqurlashtirilgan",
+        category: "fan",
+        categoryLabel: "Fan kurslari",
+        price: 650000,
+        badge: "Top kurs",
+        image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
+        description: "Olimpiada darajasidagi matematika va zamonaviy dasturlash asoslari (oylik to'lov)."
+      },
+      {
+        id: "edu-2",
+        name: "Ingliz tili (IELTS & General)",
+        category: "fan",
+        categoryLabel: "Fan kurslari",
+        price: 550000,
+        badge: "Mashhur",
+        image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80",
+        description: "Speaking, Grammar va IELTS imtihoniga tizimli tayyorgarlik kursi."
+      },
+      {
+        id: "edu-3",
+        name: "Robototexnika va Muhandislik",
+        category: "togarak",
+        categoryLabel: "To'garaklar",
+        price: 420000,
+        badge: "To'garak",
+        image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
+        description: "Arduino, sensorlar va amaliy robotlar yasash bo'yicha qiziqarli mashg'ulotlar."
+      },
+      {
+        id: "edu-4",
+        name: "Shaxmat va Mantiqiy Fikrlash",
+        category: "togarak",
+        categoryLabel: "To'garaklar",
+        price: 300000,
+        badge: "To'garak",
+        image: "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=800&q=80",
+        description: "Strategik fikrlash va xotirani kuchaytiruvchi professional shaxmat to'garagi."
+      },
+      {
+        id: "edu-5",
+        name: "Klassik Maktab Formasi (O'g'il bolalar)",
+        category: "forma",
+        categoryLabel: "Maktab formasi",
+        price: 480000,
+        badge: "Sifatli mato",
+        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
+        description: "To'q ko'k rangdagi zamonaviy maktab kostyum-shimi, nafas oluvchi matodan."
+      },
+      {
+        id: "edu-6",
+        name: "Nafis Maktab Formasi (Qiz bolalar)",
+        category: "forma",
+        categoryLabel: "Maktab formasi",
+        price: 460000,
+        badge: "Yangi",
+        image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
+        description: "Qulay va chiroyli bichimdagi qizlar maktab formasi to'plami."
+      },
+      {
+        id: "edu-7",
+        name: "Matematika va Fizika Darsliklar To'plami",
+        category: "darslik",
+        categoryLabel: "Darsliklar",
+        price: 185000,
+        badge: "To'plam",
+        image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80",
+        description: "Ziyo Akademiyasi o'qituvchilari tomonidan tuzilgan maxsus mashqlar kitobi."
+      },
+      {
+        id: "edu-8",
+        name: "Ingliz tili va IT Qo'llanmalar",
+        category: "darslik",
+        categoryLabel: "Darsliklar",
+        price: 160000,
+        badge: "Darslik",
+        image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80",
+        description: "Rangli illyustratsiyali ingliz tili va dasturlash bo'yicha ish daftari."
+      }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      activeCategory: "all",
+      cart: [], // [{ product, qty }]
+      directSelection: null // { product, qty }
+    };
+
+    // =========================================================================
+    // 4. HELPERS & FALLBACKS
+    // =========================================================================
+    function formatPrice(amount) {
+      return Number(amount || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+    }
+
+    function handleImageFallback(imgEl, labelText) {
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "true";
+      const fallbackDiv = document.createElement("div");
+      fallbackDiv.className =
+        "w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-navy via-royal to-blue-500 p-4 text-center text-white";
+      fallbackDiv.innerHTML = `
+        <svg class="w-12 h-12 text-amberGold mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+        </svg>
+        <span class="font-bold text-sm">${labelText || "ZIYO AKADEMIYASI"}</span>
+      `;
+      imgEl.replaceWith(fallbackDiv);
+    }
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById("toastBanner");
+      const textEl = document.getElementById("toastText");
+      const iconEl = document.getElementById("toastIcon");
+
+      textEl.textContent = message;
+      iconEl.innerHTML = isError
+        ? `<svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+        : `<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 4200);
+    }
+
+    // =========================================================================
+    // 5. RENDER CATALOG & CART
+    // =========================================================================
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const filtered = state.activeCategory === "all"
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === state.activeCategory);
+
+      grid.innerHTML = filtered.map((product) => `
+        <article class="catalog-card reveal-item is-visible rounded-3xl bg-white border border-slate-200/80 p-4 flex flex-col justify-between">
+          <div>
+            <div
+              onclick="selectProductForOrder('${product.id}')"
+              class="relative rounded-2xl bg-slate-100 h-48 flex items-center justify-center overflow-hidden mb-4 cursor-pointer"
+              title="Tezkor buyurtma uchun bosing"
+            >
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                loading="lazy"
+                onerror="handleImageFallback(this, '${product.name.replace(/'/g, "\\'")}')"
+                class="w-full h-full object-cover card-img"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-amberGold text-navy text-[11px] font-bold shadow-xs">
+                ${product.badge}
+              </span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-navy/85 text-white text-[11px] font-medium">
+                ${product.categoryLabel}
+              </span>
+            </div>
+
+            <h3 class="text-base sm:text-lg font-bold text-navy leading-snug">${product.name}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 line-clamp-2">${product.description}</p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs text-slate-500 font-medium">Narxi:</span>
+              <span class="text-base font-extrabold text-royal">${formatPrice(product.price)}</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="addToCart('${product.id}')"
+                class="py-2.5 px-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 text-navy font-semibold text-xs border border-slate-200 transition btn-interactive cursor-pointer"
+              >
+                Savatga qo'shish
+              </button>
+              <button
+                type="button"
+                onclick="selectProductForOrder('${product.id}')"
+                class="py-2.5 px-2.5 rounded-xl bg-royal hover:bg-royalDark text-white font-semibold text-xs shadow-xs transition btn-interactive cursor-pointer"
+              >
+                Tezkor buyurtma
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      state.directSelection = null;
+
+      const existing = state.cart.find((item) => item.product.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ product, qty: 1 });
+      }
+
+      updateCartUI();
+      showToast(`"${product.name}" savatga qo'shildi`);
+    }
+
+    function updateCartQty(index, delta) {
+      const item = state.cart[index];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById("cartCountBadge");
+      const container = document.getElementById("cartItemsContainer");
+      const totalEl = document.getElementById("cartTotalPrice");
+      const checkoutBtn = document.getElementById("checkoutCartBtn");
+
+      const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = state.cart.reduce((sum, item) => sum + item.product.price * item.qty, 0);
+
+      badge.textContent = totalCount;
+      totalEl.textContent = formatPrice(totalAmount);
+      checkoutBtn.disabled = state.cart.length === 0;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <p class="text-lg font-bold text-navy">Savat hozircha bo'sh</p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Katalogdan kerakli kurs, to'garak yoki jihozni tanlang.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = state.cart.map((item, idx) => `
+          <div class="p-3 rounded-2xl bg-slateBg border border-slate-200 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img
+                src="${item.product.image}"
+                alt="${item.product.name}"
+                onerror="handleImageFallback(this, '${item.product.name.replace(/'/g, "\\'")}')"
+                class="w-12 h-12 rounded-xl object-cover shrink-0 border border-slate-200"
+              />
+              <div class="min-w-0">
+                <p class="font-semibold text-sm text-navy truncate">${item.product.name}</p>
+                <p class="text-xs text-royal font-semibold mt-0.5">${formatPrice(item.product.price)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-sm hover:bg-slate-100 cursor-pointer">−</button>
+              <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+              <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-sm hover:bg-slate-100 cursor-pointer">+</button>
+              <button type="button" onclick="removeCartItem(${idx})" class="ml-1 w-7 h-7 rounded-lg text-red-600 hover:bg-red-50 flex items-center justify-center cursor-pointer" title="O'chirish">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      refreshOrderItemSummaries();
+    }
+
+    // =========================================================================
+    // 6. ORDER FORM BUILDER (INLINE & MODAL)
+    // =========================================================================
+    function createOrderFormHtml(prefix) {
+      const cityOptions = UZBEKISTAN_LOCATIONS.map(
+        (city) => `<option value="${city}">${city}</option>`
+      ).join("");
+
+      const productOptions = PRODUCTS.map(
+        (p) => `<option value="${p.id}">${p.name} — ${formatPrice(p.price)}</option>`
+      ).join("");
+
+      return `
+        <form id="orderForm-${prefix}" data-prefix="${prefix}" class="space-y-5" novalidate>
+          <!-- Live Purchased Item Summary ("Qanday narsa harid qilingani") -->
+          <div class="rounded-2xl bg-blue-50/70 border border-blue-200 p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-royal">
+                Qanday narsa harid qilingani (Tanlanganlar)
+              </span>
+              <span id="summaryTotalBadge-${prefix}" class="inline-flex items-center px-3 py-1 rounded-full bg-white text-royal font-extrabold text-xs sm:text-sm border border-blue-200">
+                0 so'm
+              </span>
+            </div>
+
+            <div id="purchasedSummary-${prefix}" class="text-sm text-navy font-medium space-y-2">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div id="manualProductPicker-${prefix}" class="mt-3.5 pt-3 border-t border-blue-200/70">
+              <label for="quickProduct-${prefix}" class="block text-xs font-semibold text-slate-700 mb-1">
+                Kurs, to'garak yoki jihozni tanlash
+              </label>
+              <select id="quickProduct-${prefix}" class="w-full rounded-xl bg-white border border-slate-200 px-3 py-2 text-xs sm:text-sm text-navy focus:outline-none focus:ring-2 focus:ring-royal/40">
+                ${productOptions}
+              </select>
+            </div>
+          </div>
+
+          <!-- Separate Ism & Familiya -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="firstName-${prefix}" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">
+                Ism <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="firstName-${prefix}"
+                name="firstName"
+                type="text"
+                placeholder="Masalan: Azizbek"
+                autocomplete="given-name"
+                class="w-full rounded-2xl bg-slateBg border border-slate-200 px-4 py-3 text-sm text-navy placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-royal/40 transition"
+              />
+              <p id="err-firstName-${prefix}" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+            </div>
+
+            <div>
+              <label for="lastName-${prefix}" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">
+                Familiya <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="lastName-${prefix}"
+                name="lastName"
+                type="text"
+                placeholder="Masalan: Rahimov"
+                autocomplete="family-name"
+                class="w-full rounded-2xl bg-slateBg border border-slate-200 px-4 py-3 text-sm text-navy placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-royal/40 transition"
+              />
+              <p id="err-lastName-${prefix}" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+            </div>
+          </div>
+
+          <!-- Phone (+998) & Address (All Uzbekistan Cities) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="phoneDigits-${prefix}" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">
+                Telefon raqam (+998) <span class="text-red-500">*</span>
+              </label>
+              <div class="flex items-center rounded-2xl bg-slateBg border border-slate-200 focus-within:bg-white focus-within:ring-2 focus-within:ring-royal/40 overflow-hidden transition">
+                <span class="px-3.5 py-3 bg-slate-200/70 text-navy font-bold text-sm select-none border-r border-slate-200">
+                  +998
+                </span>
+                <input
+                  id="phoneDigits-${prefix}"
+                  name="phoneDigits"
+                  type="tel"
+                  inputmode="numeric"
+                  maxlength="12"
+                  placeholder="90 123 45 67"
+                  autocomplete="tel-national"
+                  class="w-full bg-transparent px-3.5 py-3 text-sm font-medium text-navy placeholder:text-slate-400 focus:outline-none"
+                />
+              </div>
+              <p id="err-phone-${prefix}" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+            </div>
+
+            <div>
+              <label for="city-${prefix}" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">
+                Manzil / Shahar <span class="text-red-500">*</span>
+              </label>
+              <select
+                id="city-${prefix}"
+                name="city"
+                class="w-full rounded-2xl bg-slateBg border border-slate-200 px-4 py-3 text-sm text-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-royal/40 transition cursor-pointer"
+              >
+                <option value="">Shahar yoki viloyatni tanlang...</option>
+                ${cityOptions}
+              </select>
+              <p id="err-city-${prefix}" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+            </div>
+          </div>
+
+          <!-- Optional Extra Note / Street Address -->
+          <div>
+            <label for="addressNote-${prefix}" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">
+              Qo'shimcha manzil yoki izoh (ixtiyoriy)
+            </label>
+            <input
+              id="addressNote-${prefix}"
+              name="addressNote"
+              type="text"
+              placeholder="Masalan: Ko'cha nomi, sinf yoki qo'shimcha savol..."
+              class="w-full rounded-2xl bg-slateBg border border-slate-200 px-4 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-royal/40 transition"
+            />
+          </div>
+
+          <div id="feedbackBox-${prefix}" class="hidden rounded-2xl p-4 text-sm font-medium"></div>
+
+          <button
+            id="submitBtn-${prefix}"
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-2xl bg-royal hover:bg-royalDark text-white font-semibold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition btn-interactive cursor-pointer"
+          >
+            <span>Ariza / Buyurtmani yuborish</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+          </button>
+        </form>
+      `;
+    }
+
+    document.getElementById("inlineOrderMount").innerHTML = createOrderFormHtml("inline");
+    document.getElementById("modalOrderMount").innerHTML = createOrderFormHtml("modal");
+
+    function getActivePurchaseItems() {
+      if (state.directSelection) {
+        return [state.directSelection];
+      }
+      if (state.cart.length > 0) {
+        return state.cart;
+      }
+      return [{ product: PRODUCTS[0], qty: 1 }];
+    }
+
+    function refreshOrderItemSummaries() {
+      ["inline", "modal"].forEach((prefix) => {
+        const summaryEl = document.getElementById(`purchasedSummary-${prefix}`);
+        const totalBadge = document.getElementById(`summaryTotalBadge-${prefix}`);
+        const quickProdSelect = document.getElementById(`quickProduct-${prefix}`);
+        const pickerWrap = document.getElementById(`manualProductPicker-${prefix}`);
+
+        if (!summaryEl || !totalBadge) return;
+
+        const usingCart = !state.directSelection && state.cart.length > 0;
+        if (pickerWrap) {
+          pickerWrap.classList.toggle("hidden", usingCart);
+        }
+
+        const items = getActivePurchaseItems();
+        const totalSum = items.reduce((acc, item) => acc + item.product.price * item.qty, 0);
+
+        summaryEl.innerHTML = items.map((item) => `
+          <div class="flex items-center justify-between gap-3 py-1.5 border-b border-blue-200/50 last:border-none">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img
+                src="${item.product.image}"
+                alt="${item.product.name}"
+                onerror="handleImageFallback(this, '${item.product.name.replace(/'/g, "\\'")}')"
+                class="w-10 h-10 rounded-lg object-cover shrink-0 border border-blue-200/70"
+              />
+              <span class="truncate">
+                <strong class="text-navy">${item.product.name}</strong>
+                <span class="text-xs text-slate-600"> (${item.qty} dona)</span>
+              </span>
+            </div>
+            <span class="font-bold text-royal whitespace-nowrap">
+              ${formatPrice(item.product.price * item.qty)}
+            </span>
+          </div>
+        `).join("");
+
+        totalBadge.textContent = formatPrice(totalSum);
+
+        if (quickProdSelect && items.length === 1) {
+          quickProdSelect.value = items[0].product.id;
+        }
+      });
+    }
+
+    ["inline", "modal"].forEach((prefix) => {
+      const quickProd = document.getElementById(`quickProduct-${prefix}`);
+      if (quickProd) {
+        quickProd.addEventListener("change", () => {
+          const prod = PRODUCTS.find((p) => p.id === quickProd.value) || PRODUCTS[0];
+          state.directSelection = { product: prod, qty: 1 };
+          refreshOrderItemSummaries();
+        });
+      }
+    });
+
+    // =========================================================================
+    // 7. INPUT SANITIZATION & VALIDATION
+    // =========================================================================
+    function sanitizeLettersOnly(value) {
+      return value.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ’'`\s-]/g, "");
+    }
+
+    function formatUzPhoneDigits(raw) {
+      const digitsOnly = raw.replace(/\D/g, "").slice(0, 9);
+      const parts = [];
+      if (digitsOnly.length > 0) parts.push(digitsOnly.slice(0, 2));
+      if (digitsOnly.length > 2) parts.push(digitsOnly.slice(2, 5));
+      if (digitsOnly.length > 5) parts.push(digitsOnly.slice(5, 7));
+      if (digitsOnly.length > 7) parts.push(digitsOnly.slice(7, 9));
+      return parts.join(" ");
+    }
+
+    ["inline", "modal"].forEach((prefix) => {
+      const firstInput = document.getElementById(`firstName-${prefix}`);
+      const lastInput = document.getElementById(`lastName-${prefix}`);
+      const phoneInput = document.getElementById(`phoneDigits-${prefix}`);
+
+      if (firstInput) {
+        firstInput.addEventListener("input", (e) => {
+          e.target.value = sanitizeLettersOnly(e.target.value);
+        });
+      }
+      if (lastInput) {
+        lastInput.addEventListener("input", (e) => {
+          e.target.value = sanitizeLettersOnly(e.target.value);
+        });
+      }
+      if (phoneInput) {
+        phoneInput.addEventListener("input", (e) => {
+          e.target.value = formatUzPhoneDigits(e.target.value);
+        });
+      }
+    });
+
+    function setFieldError(id, msg) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (msg) {
+        el.textContent = msg;
+        el.classList.remove("hidden");
+      } else {
+        el.textContent = "";
+        el.classList.add("hidden");
+      }
+    }
+
+    function validateOrderForm(prefix) {
+      const firstName = document.getElementById(`firstName-${prefix}`).value.trim();
+      const lastName = document.getElementById(`lastName-${prefix}`).value.trim();
+      const phoneDigits = document.getElementById(`phoneDigits-${prefix}`).value.replace(/\D/g, "");
+      const city = document.getElementById(`city-${prefix}`).value.trim();
+
+      let valid = true;
+
+      if (!firstName || firstName.length < 2) {
+        setFieldError(`err-firstName-${prefix}`, "Ismni kiriting (kamida 2 ta harf).");
+        valid = false;
+      } else {
+        setFieldError(`err-firstName-${prefix}`, "");
+      }
+
+      if (!lastName || lastName.length < 2) {
+        setFieldError(`err-lastName-${prefix}`, "Familiyani kiriting (kamida 2 ta harf).");
+        valid = false;
+      } else {
+        setFieldError(`err-lastName-${prefix}`, "");
+      }
+
+      if (phoneDigits.length !== 9) {
+        setFieldError(`err-phone-${prefix}`, "+998 dan keyin 9 ta raqam kiriting (masalan: 90 123 45 67).");
+        valid = false;
+      } else {
+        setFieldError(`err-phone-${prefix}`, "");
+      }
+
+      if (!city) {
+        setFieldError(`err-city-${prefix}`, "Shahar yoki viloyatni tanlang.");
+        valid = false;
+      } else {
+        setFieldError(`err-city-${prefix}`, "");
+      }
+
+      return {
+        valid,
+        data: {
+          firstName,
+          lastName,
+          phone: `+998${phoneDigits}`,
+          city,
+          addressNote: document.getElementById(`addressNote-${prefix}`).value.trim()
+        }
+      };
+    }
+
+    // =========================================================================
+    // 8. TELEGRAM BOT API SUBMISSION
+    // =========================================================================
+    async function sendOrderToTelegram(customer, items) {
+      const itemsLines = items
+        .map(
+          (item, index) =>
+            `${index + 1}. <b>${item.product.name}</b> — ${item.qty} dona (${formatPrice(
+              item.product.price * item.qty
+            )})`
+        )
+        .join("\n");
+
+      const totalSum = items.reduce((sum, item) => sum + item.product.price * item.qty, 0);
+
+      const messageText = [
+        "🎓 <b>YANGI ARIZA / BUYURTMA — ZIYO AKADEMIYASI</b>",
+        "━━━━━━━━━━━━━━━━━━━━",
+        `👤 <b>Ism:</b> ${customer.firstName}`,
+        `👥 <b>Familiya:</b> ${customer.lastName}`,
+        `📞 <b>Telefon:</b> ${customer.phone}`,
+        `📍 <b>Manzil:</b> ${customer.city}`,
+        customer.addressNote ? `📝 <b>Qo'shimcha izoh:</b> ${customer.addressNote}` : "",
+        "━━━━━━━━━━━━━━━━━━━━",
+        "📚 <b>Tanlangan / Harid qilinganlar:</b>",
+        itemsLines,
+        "━━━━━━━━━━━━━━━━━━━━",
+        `💰 <b>Jami summa:</b> <b>${formatPrice(totalSum)}</b>`
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      const endpoint = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: messageText,
+          parse_mode: "HTML"
+        })
+      });
+
+      const result = await response.json();
+      if (!response.ok || !result.ok) {
+        throw new Error(result.description || "Telegram API xatoligi");
+      }
+      return result;
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const prefix = form.dataset.prefix;
+      const feedbackBox = document.getElementById(`feedbackBox-${prefix}`);
+      const submitBtn = document.getElementById(`submitBtn-${prefix}`);
+
+      const { valid, data } = validateOrderForm(prefix);
+      if (!valid) {
+        feedbackBox.className = "rounded-2xl p-4 text-sm font-medium bg-red-50 text-red-700 border border-red-200";
+        feedbackBox.textContent = "Iltimos, ism, familiya, +998 raqam va manzilni to'g'ri kiriting.";
+        feedbackBox.classList.remove("hidden");
+        return;
+      }
+
+      const items = getActivePurchaseItems();
+
+      submitBtn.disabled = true;
+      const originalBtnHtml = submitBtn.innerHTML;
+      submitBtn.innerHTML = `<span>Yuborilmoqda...</span>`;
+
+      sendOrderToTelegram(data, items)
+        .then(() => {
+          feedbackBox.className = "rounded-2xl p-4 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
+          feedbackBox.textContent = "Arizangiz muvaffaqiyatli yuborildi! Tez orada siz bilan bog'lanamiz.";
+          feedbackBox.classList.remove("hidden");
+
+          showToast("Ariza / Buyurtma Telegramga yuborildi!");
+
+          if (!state.directSelection && state.cart.length > 0) {
+            state.cart = [];
+            updateCartUI();
+          }
+
+          form.reset();
+          refreshOrderItemSummaries();
+        })
+        .catch((err) => {
+          console.error("Telegram order error:", err);
+          feedbackBox.className = "rounded-2xl p-4 text-sm font-medium bg-red-50 text-red-700 border border-red-200";
+          feedbackBox.textContent = "Yuborishda xatolik yuz berdi. Internet aloqasini tekshirib, qayta urinib ko'ring.";
+          feedbackBox.classList.remove("hidden");
+          showToast("Yuborishda xatolik yuz berdi", true);
+        })
+        .finally(() => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        });
+    }
+
+    document.getElementById("orderForm-inline").addEventListener("submit", handleFormSubmit);
+    document.getElementById("orderForm-modal").addEventListener("submit", handleFormSubmit);
+
+    // =========================================================================
+    // 9. MODALS, MOBILE MENU, FILTERS & SCROLL REVEAL
+    // =========================================================================
+    function openOrderModalWithProduct(productId) {
+      if (productId) {
+        const prod = PRODUCTS.find((p) => p.id === productId);
+        if (prod) {
+          state.directSelection = { product: prod, qty: 1 };
+        }
+      } else if (state.cart.length === 0) {
+        state.directSelection = { product: PRODUCTS[0], qty: 1 };
+      }
+
+      refreshOrderItemSummaries();
+      const modal = document.getElementById("orderModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function selectProductForOrder(productId) {
+      openOrderModalWithProduct(productId);
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById("orderModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function openCartModal() {
+      updateCartUI();
+      const modal = document.getElementById("cartModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCartModal() {
+      const modal = document.getElementById("cartModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("closeOrderModalBtn").addEventListener("click", closeOrderModal);
+    document.getElementById("openCartBtn").addEventListener("click", openCartModal);
+    document.getElementById("closeCartModalBtn").addEventListener("click", closeCartModal);
+
+    document.getElementById("openDirectOrderBtn").addEventListener("click", () => {
+      state.directSelection = null;
+      openOrderModalWithProduct(null);
+    });
+
+    document.getElementById("checkoutCartBtn").addEventListener("click", () => {
+      if (state.cart.length === 0) return;
+      state.directSelection = null;
+      closeCartModal();
+      openOrderModalWithProduct(null);
+    });
+
+    document.getElementById("orderModal").addEventListener("click", (e) => {
+      if (e.target.id === "orderModal") closeOrderModal();
+    });
+    document.getElementById("cartModal").addEventListener("click", (e) => {
+      if (e.target.id === "cartModal") closeCartModal();
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+      });
+    });
+
+    // Category Filter Tabs
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach((b) => {
+          b.className = "cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white hover:bg-blue-50 text-navy border border-slate-200 transition cursor-pointer";
+        });
+        btn.className = "cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-royal text-white shadow-xs transition cursor-pointer";
+        state.activeCategory = btn.dataset.category;
+        renderProducts();
+      });
+    });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll(".reveal-item").forEach((el) => observer.observe(el));
+
+    // Initialize
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+    renderProducts();
+    updateCartUI();
+    refreshOrderItemSummaries();
+  </script>
+</body>
+</html>
